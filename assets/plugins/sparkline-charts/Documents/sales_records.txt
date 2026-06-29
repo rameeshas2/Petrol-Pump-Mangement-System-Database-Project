@@ -1,0 +1,37 @@
+Quantity: 30, Total Price: 6000
+Quantity: 20, Total Price: 4000
+Quantity: 9, Total Price: 1800
+Quantity: 20
+Total Price: 4000
+Quantity: 90
+Total Price: 18000
+Quantity: 20
+Total Price: 4000
+Quantity: 30
+Total Price: 15000
+Quantity: 30
+Total Price: 15000
+Quantity: 20
+Total Price: 80000
+Quantity: 90
+Total Price: 1.62e+006
+Quantity: 50
+Total Price: 500000
+Quantity: 40
+Total Price: 320000
+Quantity: 50
+Total Price: 500000
+Quantity: 40
+Total Price: 320000
+Quantity: 50
+Total Price: 500000
+Quantity: 40
+Total Price: 320000
+Quantity: 50
+Total Price: 10000
+Quantity: 40
+Total Price: 8000
+Quantity: 70
+Total Price: 14000
+Quantity: 70
+Total Price: 980000

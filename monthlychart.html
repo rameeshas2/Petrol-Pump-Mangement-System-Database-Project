@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monthly Sales Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .legend {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .legend span {
+      display: inline-block;
+      margin-right: 15px;
+      font-weight: bold;
+    }
+    .legend .sales {
+      color: #36a2eb;
+    }
+    .legend .amount {
+      color: #4bc0c0;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Monthly Sales and Total Amount (PKR) - 2025</h2>
+
+<div class="legend">
+  <span class="sales">● Total Sales</span>
+  <span class="amount">● Total Amount (PKR)</span>
+</div>
+
+<canvas id="monthlySalesChart" width="700" height="400"></canvas>
+
+<script>
+  const ctx = document.getElementById('monthlySalesChart').getContext('2d');
+
+  const data = {
+    labels: ['2025-01', '2025-02'],
+    datasets: [
+      {
+        label: 'Total Sales',
+        data: [896, 283],
+        borderColor: 'rgba(54, 162, 235, 1)',
+        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+        yAxisID: 'y',
+        tension: 0.3,
+        fill: true,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+      },
+      {
+        label: 'Total Amount (PKR)',
+        data: [8531906.40, 2751071.78],
+        borderColor: 'rgba(75, 192, 192, 1)',
+        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+        yAxisID: 'y1',
+        tension: 0.3,
+        fill: true,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+      }
+    ]
+  };
+
+  const options = {
+    responsive: true,
+    interaction: {
+      mode: 'index',
+      intersect: false,
+    },
+    stacked: false,
+    scales: {
+      y: {
+        type: 'linear',
+        position: 'left',
+        title: {
+          display: true,
+          text: 'Total Sales',
+        },
+        beginAtZero: true,
+        ticks: {
+          stepSize: 100,
+        },
+        grid: {
+          color: 'rgba(0, 0, 0, 0.1)'
+        }
+      },
+      y1: {
+        type: 'linear',
+        position: 'right',
+        title: {
+          display: true,
+          text: 'Total Amount (PKR)',
+        },
+        beginAtZero: true,
+        grid: {
+          drawOnChartArea: false,
+        },
+        ticks: {
+          callback: function(value) {
+            return value.toLocaleString();
+          }
+        }
+      }
+    },
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            if (context.dataset.label === 'Total Amount (PKR)') {
+              return context.dataset.label + ': ' + context.parsed.y.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            }
+            return context.dataset.label + ': ' + context.parsed.y;
+          }
+        }
+      }
+    }
+  };
+
+  new Chart(ctx, {
+    type: 'line',
+    data: data,
+    options: options,
+  });
+</script>
+
+</body>
+</html>

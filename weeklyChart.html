@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Weekly Sales Chart</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  h2 {
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h2>Weekly Sales and Total Amount (PKR) for 2025</h2>
+<canvas id="salesChart" width="800" height="400"></canvas>
+
+<script>
+  const ctx = document.getElementById('salesChart').getContext('2d');
+
+  const data = {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8'],
+    datasets: [
+      {
+        label: 'Total Sales',
+        data: [140, 250, 266, 165, 105, 105, 105, 43],
+        borderColor: 'rgba(54, 162, 235, 1)',
+        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+        yAxisID: 'y',
+        tension: 0.3,
+        fill: true,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+      },
+      {
+        label: 'Total Amount (PKR)',
+        data: [1364112.74, 2415674.24, 2476016.43, 1551408.23, 1015294.57, 1016824.24, 1008088.28, 435559.45],
+        borderColor: 'rgba(75, 192, 192, 1)',
+        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+        yAxisID: 'y1',
+        tension: 0.3,
+        fill: true,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+      }
+    ]
+  };
+
+  const options = {
+    responsive: true,
+    interaction: {
+      mode: 'index',
+      intersect: false,
+    },
+    stacked: false,
+    scales: {
+      y: {
+        type: 'linear',
+        position: 'left',
+        title: {
+          display: true,
+          text: 'Total Sales',
+        },
+        beginAtZero: true,
+        ticks: {
+          stepSize: 50
+        }
+      },
+      y1: {
+        type: 'linear',
+        position: 'right',
+        title: {
+          display: true,
+          text: 'Total Amount (PKR)',
+        },
+        beginAtZero: true,
+        grid: {
+          drawOnChartArea: false,
+        },
+        ticks: {
+          // Format the y1 ticks with commas
+          callback: function(value) {
+            return value.toLocaleString();
+          }
+        }
+      }
+    },
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            if (context.dataset.label === 'Total Amount (PKR)') {
+              return context.dataset.label + ': ' + context.parsed.y.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            }
+            return context.dataset.label + ': ' + context.parsed.y;
+          }
+        }
+      }
+    }
+  };
+
+  new Chart(ctx, {
+    type: 'line',
+    data: data,
+    options: options,
+  });
+</script>
+
+</body>
+</html>

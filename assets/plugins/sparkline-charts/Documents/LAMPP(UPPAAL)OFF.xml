@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+
+</declaration>
+	<template>
+		<name x="5" y="5">Lamp</name>
+		<declaration>// Place local declarations here.
+</declaration>
+		<location id="id0" x="-170" y="-34" color="#ffc0cb">
+			<name x="-180" y="-68">Off</name>
+		</location>
+		<location id="id1" x="-8" y="-34" color="#ffc0cb">
+			<name x="-18" y="-68">Light</name>
+		</location>
+		<location id="id2" x="136" y="-34" color="#ffc0cb">
+			<name x="126" y="-68">Bright</name>
+		</location>
+		<branchpoint id="id3" x="-85" y="68"/>
+		<branchpoint id="id4" x="-102" y="-127"/>
+		<branchpoint id="id5" x="85" y="-127"/>
+		<init ref="id0"/>
+		<transition id="id6">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="select" x="34" y="-51">Press?</label>
+			<label kind="guard" x="42" y="-34">x&lt;=3</label>
+		</transition>
+		<transition id="id7">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="select" x="-119" y="-51">Press?</label>
+			<label kind="guard" x="-110" y="-34">x:=0</label>
+		</transition>
+		<transition id="id8">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="select" x="-110" y="68">Press?</label>
+			<label kind="guard" x="-93" y="34">x&gt;3</label>
+			<nail x="-85" y="68"/>
+		</transition>
+		<transition id="id9">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="select" x="-34" y="-153">Press?</label>
+			<nail x="85" y="-127"/>
+			<nail x="-102" y="-127"/>
+		</transition>
+	</template>
+	<system>// Place template instantiations here.
+Process = Lamp();
+// List one or more processes to be composed into a system.
+system Process;
+
+</system>
+	<queries>
+		<query>
+			<formula/>
+			<comment/>
+		</query>
+	</queries>
+</nta>

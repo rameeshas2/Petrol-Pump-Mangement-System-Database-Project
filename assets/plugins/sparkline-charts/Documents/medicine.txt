@@ -1,0 +1,8 @@
+100
+Panadol
+200
+30
+PainKiller
+Medical
+Pharmicist
+2
