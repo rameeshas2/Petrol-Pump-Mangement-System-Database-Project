@@ -447,28 +447,39 @@ This project demonstrates the practical implementation of concepts learned in th
 # 📂 Project Structure
 
 ```text
+## 📂 Project Structure
+
+```text
 Three-Star-Filling-Station/
 │
-├── css/
-├── js/
-├── images/
-├── includes/
-│   └── db_connect.php
-├── customer/
-├── employee/
-├── supplier/
-├── fuel/
-├── vehicle/
-├── expense/
-├── transactions/
-├── sales/
+├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── fonts/
+│   ├── images/
+│   └── plugins/
+│
+├── customer.php
+├── employee.php
+├── supplier.php
+├── fuel.php
+├── vehicle.php
+├── expense.php
+├── sales.php
+├── transactions.php
+│
 ├── dashboard.php
+├── report.php
 ├── login.php
 ├── register.php
-├── forgot_password.php
-├── index.php
+├── forget_pass.php
 ├── logout.php
-└── gas_station.sql
+├── theme-changer.php
+│
+├── db_connect.php
+├── proj_db.sql
+└── README.md
+```
 ```
 
 ---
