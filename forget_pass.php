@@ -9,8 +9,8 @@ require 'PHPMailer-6.10.0/src/Exception.php';
 require 'PHPMailer-6.10.0/src/PHPMailer.php';
 require 'PHPMailer-6.10.0/src/SMTP.php';
 
-$valid_email = 'rameeshashahid2@gmail.com';
-$valid_password = 'pdji eoea basl lshc'; // Hardcoded password
+$valid_email = 'YOUR_EMAIL_HERE';
+$valid_password = 'YOUR_APP_PASSWORD_HERE'; // Hardcoded password
 
 $success = "";
 $error = "";
@@ -27,7 +27,7 @@ try {
     $mail->Host = 'smtp.gmail.com';
     $mail->SMTPAuth = true;
     $mail->Username = 'rameeshashahid2@gmail.com'; // important!
-    $mail->Password = 'pdji eoea basl lshc'; // app password (no spaces also works)
+    $mail->Password = 'YOUR_APP_PASSWORD_HERE'; // app password (no spaces also works)
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
     // $mail->Port = 465;
 

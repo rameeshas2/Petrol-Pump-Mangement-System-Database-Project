@@ -4,8 +4,8 @@ session_start();
 
 // Dummy credentials (replace with DB logic in real apps)
 $valid_username = 'Rameesha';
-$valid_email = 'rameeshashahid2@gmail.com';
-$valid_password = '12345';
+$valid_email = 'YOUR_EMAIL_HERE';
+$valid_password = 'YOUR_APP_PASSWORD_HERE';
 
 // Check if form is submitted
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
